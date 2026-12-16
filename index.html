@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UTP Gateway</title>
+<meta name="claude:search" content="A quick-access directory of Universiti Teknologi PETRONAS student portals. A navy header, a filter box and a grid of portal cards that open UTP’s own sites, with a light and dark toggle. Similar to a student link directory or start page.">
+<style>
+:root{--bg:#f1f4f9;--card:#ffffff;--tile:#ffffff;--line:#d5deeb;--ink:#0d1b33;--muted:#4d5c75;--navy:#00315f;--gold:#d4af37;--wm:#0b4f8a;--input:#ffffff;
+ --font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1426;--card:#111b2e;--line:#22314d;--ink:#f1f5fb;--muted:#a9b6cc;--input:#111b2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1426;--card:#111b2e;--line:#22314d;--ink:#f1f5fb;--muted:#a9b6cc;--input:#111b2e;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+header{position:relative;text-align:center;color:#fff;background:linear-gradient(180deg,#002a52,#001f3d);border-bottom:4px solid var(--gold);padding:calc(36px + env(safe-area-inset-top,0px)) 18px 34px}
+h1{margin:0 0 6px;font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800;letter-spacing:.01em}
+header p{margin:0 0 22px;font-size:1.05rem;opacity:.95}
+.official{display:inline-block;background:var(--gold);color:#0b1a30;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px}
+.official:hover{filter:brightness(1.08)}
+.theme{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:8px 14px;font:600 .95rem var(--font);cursor:pointer}
+main{max-width:890px;margin:0 auto;padding:36px 18px calc(48px + env(safe-area-inset-bottom,0px))}
+.filter{width:100%;padding:16px 18px;font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px}
+.filter::placeholder{color:var(--muted)}
+.filter:focus{outline:2px solid var(--gold);outline-offset:1px}
+.grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{display:block;height:100%;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card:hover,.card:focus-visible{border-color:var(--gold)}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.logo{height:96px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;font-size:1.9rem;color:var(--wm);padding:0 10px}
+.logo i{font-style:normal;font-weight:700;color:var(--gold)}
+.logo.dk{background:var(--card);color:var(--ink);font-weight:800;border-bottom:1px solid var(--line)}
+.badge{background:var(--gold);color:#0b1a30;font:800 .8rem var(--font);padding:3px 10px;border-radius:999px}
+.body{padding:16px 18px 18px}
+.body h2{margin:0 0 4px;font-size:1.2rem}
+.body p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.45}
+.empty{margin-top:28px;padding:22px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:34px}
+</style>
+</head>
+<body>
+<header>
+  <button class="theme" id="theme" type="button" aria-label="Switch colour theme"></button>
+  <h1>UTP GATEWAY</h1>
+  <p>Quick-access directory for Universiti Teknologi PETRONAS portals</p>
+  <a class="official" href="https://utpinfo.utp.edu.my/Pages/UTP-Gateway.aspx" target="_blank" rel="noopener noreferrer">Open Official UTPInfo Gateway (Requires UTP Login) →</a>
+</header>
+<main>
+  <input class="filter" id="q" type="search" placeholder="Filter portals (e.g., UCampus, ULearn, UTPedia, UPast, RUMI)…" aria-label="Filter portals" autocomplete="off">
+  <ul class="grid" id="grid"></ul>
+  <div class="empty" id="empty" hidden>No portal matches that. Try a shorter word, like “learn” or “print”.</div>
+  <footer>Unofficial community mirror of the UTP Gateway for student convenience.</footer>
+</main>
+<script>
+var L=[
+["UTP Email & M365","Microsoft 365 Outlook student email, Teams, and OneDrive.","https://login.microsoftonline.com/","UTP Email"],
+["ULibrary","Information Resource Centre (IRC) catalog, e-books, and databases.","http://ulibrary.utp.edu.my/","ULibrary"],
+["UTPedia","Institutional repository for past-year exam papers, theses, and dissertations.","https://utpedia.utp.edu.my/","UTPedia","dk"],
+["ULearn","Primary Learning Management System for lecture notes and submissions.","https://ulearn.utp.edu.my/","ULearn"],
+["ULearnX","Extended LMS portal for supplementary modules and micro-credentials.","https://ulearnx.utp.edu.my/","ULearnX"],
+["UCampus","Student records, course registration, exam results, and finance.","https://ucampus.utp.edu.my/","UCampus"],
+["USchedule","Class and examination timetable viewer (TimeEdit).","https://cloud.timeedit.net/uscheduleutp/web","USchedule"],
+["UResearch","Research management, grant tracking, and publication portal.","https://myapps.microsoft.com/signin/UResearch/ab0dd061-0b70-48ce-a337-f5651c75c047?tenantId=84187be3-037e-41ec-889c-a150fe476432","UResearch"],
+["ULab","Laboratory equipment booking, safety, and lab management system.","https://ulab-utp-edu.ilab.agilent.com/","ULab"],
+["UTP Nexus","Internal announcements, circulars, and university intranet hub.","https://utpmy.sharepoint.com/sites/Dashboard","UTP Nexus"],
+["UFacility","Campus facility maintenance reporting and infrastructure requests.","https://ufacility.utp.edu.my/","UFacility"],
+["UCareer","Student internship placements (SIIP), career services, and employability.","https://utpinfo.utp.edu.my/Pages/Students/UCareer.aspx","UCareer"],
+["UBooking","Venue, sports complex, and campus room reservation system.","https://ubooking.utp.edu.my/","UBooking"],
+["ULearn Plus","Micro-credentials, additional training, and digital learning portal.","https://ulearnplus.utp.edu.my/","ULearn Plus"],
+["UPast","Digital flip-book archive and past records portal.","https://heyzine.com/flip-book/445265ceed.html#page/1","UPast"],
+["UPrint","Campus cloud printing and print quota management portal.","https://uprint.utp.edu.my/user","UPrint"],
+["UPay","Online fee payment and campus financial transactions portal.","https://upay.utp.edu.my/","UPay"],
+["RUMI AI (UTP Support)","UTP’s unified support assistant for enquiries, IT/campus cases, and case status (replaces UCS).","https://www.utp.edu.my/jupiterx-codes/rumi-ai-chatbot/","RUMI AI","dk"]
+];
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wm(t){return /^U[A-Z]?[a-z]/.test(t)&&t[0]==="U"&&t!=="UTPedia"?"<i>U</i>"+esc(t.slice(1)):esc(t)}
+var grid=document.getElementById("grid"),q=document.getElementById("q"),empty=document.getElementById("empty");
+function render(){
+  var s=q.value.trim().toLowerCase();
+  var f=L.filter(function(x){return !s||(x[0]+" "+x[1]+" "+x[3]).toLowerCase().indexOf(s)>-1});
+  grid.innerHTML=f.map(function(x){
+    var dk=x[4]==="dk",mark=x[3]==="UTPedia"?'UTPedia <span class="badge">IRC</span>':wm(x[3]);
+    return '<li><a class="card" href="'+x[2]+'" target="_blank" rel="noopener noreferrer"><div class="logo'+(dk?" dk":"")+'">'+mark+'</div><div class="body"><h2>'+esc(x[0])+'</h2><p>'+esc(x[1])+'</p></div></a></li>';
+  }).join("");
+  empty.hidden=f.length>0;
+}
+q.addEventListener("input",render);
+var root=document.documentElement,tb=document.getElementById("theme"),theme=null;
+try{theme=localStorage.getItem("utpg-theme")}catch(e){}
+if(theme!=="light"&&theme!=="dark")theme="dark";
+function apply(){root.setAttribute("data-theme",theme);tb.textContent=theme==="dark"?"☀ Light":"🌙 Dark"}
+tb.addEventListener("click",function(){theme=theme==="dark"?"light":"dark";try{localStorage.setItem("utpg-theme",theme)}catch(e){}apply()});
+apply();render();
+</script>
+</body>
+</html>
